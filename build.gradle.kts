@@ -17,4 +17,16 @@ allprojects {
         maven(url = "https://maven.fancyspaces.net/fancyinnovations/releases")
         maven(url = "https://jitpack.io")
     }
+
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "net.kyori"
+                && requested.name == "adventure-text-serializer-ansi"
+                && requested.version.isNullOrBlank()
+            ) {
+                useVersion("4.26.1")
+                because("Paper 1.21.11 dev-bundle omits this version while paper-api imports adventure-bom 4.26.1")
+            }
+        }
+    }
 }
